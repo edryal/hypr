@@ -48,6 +48,7 @@ hl.config({
     cursor = {
         no_hardware_cursors = 0,
         default_monitor = "desc:ViewSonic Corporation VX2758A-QHD",
+        zoom_disable_aa = true,
     },
     input = {
         kb_layout = "us,ro",

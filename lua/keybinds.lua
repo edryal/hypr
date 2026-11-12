@@ -10,9 +10,10 @@ local menu = "rofi -show drun"
 local allMenu = "rofi -show run"
 local powerMenu = home .. "/.config/rofi/powermenu.sh"
 
-local screenshotSelection = "hyprshot -zm region --clipboard-only"
-local screenshotWindow = "hyprshot -zm window --clipboard-only"
-local screenshotActiveWindow = "hyprshot -m window -m active --clipboard-only"
+local screenshotDir = home .. "/Pictures/Screenshots"
+local screenshotSelection = "hyprshot -zm region -o " .. screenshotDir
+local screenshotWindow = "hyprshot -zm window -o " .. screenshotDir
+local screenshotActiveWindow = "hyprshot -m window -m active -o " .. screenshotDir
 
 local reload = "hyprctl reload"
 local lockscreen = "hyprlock"
@@ -46,7 +47,13 @@ hl.bind(mainMod .. " + CONTROL + SHIFT + Escape", hl.dsp.exec_cmd("killall wayba
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + M", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + B", require("lua.magnifier"))
+
+local zoom = require("lua.zoom")
+hl.bind(mainMod .. " + B", zoom.toggle)
+hl.bind(mainMod .. " + equal", zoom.zoom_in, { repeating = true })
+hl.bind(mainMod .. " + minus", zoom.zoom_out, { repeating = true })
+hl.bind(mainMod .. " + mouse_up", zoom.zoom_in)
+hl.bind(mainMod .. " + mouse_down", zoom.zoom_out)
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
