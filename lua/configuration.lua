@@ -41,9 +41,6 @@ hl.config({
 
         focus_on_activate = true,
         allow_session_lock_restore = true,
-
-        enable_swallow = true,
-        swallow_regex = "^(kitty)$"
     },
     cursor = {
         no_hardware_cursors = 0,

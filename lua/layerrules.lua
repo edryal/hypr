@@ -4,6 +4,11 @@ hl.layer_rule({
 })
 
 hl.layer_rule({
+    match = { namespace = "hyprpicker" },
+    no_anim = true,
+})
+
+hl.layer_rule({
     match = { namespace = "notifications" },
     blur = true,
     ignore_alpha = 0.3,

@@ -17,7 +17,7 @@ local screenshotActiveWindow = "hyprshot -m window -m active -o " .. screenshotD
 
 local reload = "hyprctl reload"
 local lockscreen = "hyprlock"
-local colorPicker = "hyprpicker --autocopy"
+local colorPicker = "pkill -x hyprpicker || hyprpicker --autocopy"
 
 local wallpaperSwitcher = home .. "/.config/rofi/wallpaper-switcher.sh"
 local videoDownloader = home .. "/.config/rofi/video-downloader.sh"
