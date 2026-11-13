@@ -44,7 +44,6 @@ hl.config({
     },
     cursor = {
         no_hardware_cursors = 0,
-        default_monitor = "desc:ViewSonic Corporation VX2758A-QHD",
         zoom_disable_aa = true,
     },
     input = {
@@ -54,9 +53,6 @@ hl.config({
         kb_options = "grp:shifts_toggle",
         kb_rules = "",
         follow_mouse = 1,
-        accel_profile = "flat",
-        sensitivity = 0,
-        touchpad = { natural_scroll = true },
     },
     ecosystem = { no_update_news = true, no_donation_nag = true },
     debug = { disable_logs = false, gl_debugging = false }

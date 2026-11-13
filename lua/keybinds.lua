@@ -125,38 +125,6 @@ hl.bind(
     { repeating = true }
 )
 
-local MAIN = "desc:ViewSonic Corporation VX2758A-QHD"
-local SECOND = "desc:Samsung Electric Company S22R35x"
-
-local smw = require("plugins.split-monitor-workspaces")
-smw.setup({
-    workspace_count = 10,
-    monitor_priority = { MAIN, SECOND },
-    keep_focused = true,
-    enable_notifications = false,
-    enable_persistent_workspaces = false,
-    link_monitors = false,
-    max_workspaces = {
-        [MAIN] = 10,
-        [SECOND] = 6,
-    },
-})
-
-hl.on("monitor.added", function(monitor)
-    if "desc:" .. (monitor.description or ""):sub(1, #MAIN - 5) ~= MAIN then
-        hl.dispatch(hl.dsp.focus({ monitor = MAIN }))
-    end
-end)
-
-for i = 1, smw.get_amount_of_workspaces() do
-    local n = tostring(i)
-    if n == "10" then
-        n = "0"
-    end
-    hl.bind(mainMod .. " + " .. n, smw.workspace(n))
-    hl.bind(mainMod .. " + SHIFT + " .. n, smw.move_to_workspace_silent(n))
-end
-
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })

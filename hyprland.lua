@@ -1,10 +1,8 @@
-require("lua.monitors")
 require("lua.animations")
 require("lua.configuration")
 require("lua.environment")
 require("lua.keybinds")
 require("lua.windowrules")
-require("lua.gamerules")
 require("lua.layerrules")
 
 hl.on("hyprland.start", function()
@@ -17,11 +15,20 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("blueman-applet")
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
-    hl.exec_cmd("hypridle")
     hl.exec_cmd("goclip")
     hl.exec_cmd("fcitx5 -d")
     hl.exec_cmd("udiskie --tray")
-    hl.exec_cmd("gsr-ui launch-daemon")
-    hl.exec_cmd("easyeffects --hide-window --service-mode")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
 end)
+
+-- host-specific configs are in lua/hosts/<hostname>.lua
+local file = io.open("/etc/hostname")
+local host = file and file:read("l") or "unknown"
+if file then
+    file:close()
+end
+
+local module = "lua.hosts." .. host
+if package.searchpath(module, package.path) then
+    require(module)
+end
