@@ -30,7 +30,7 @@ hl.config({
             vibrancy = 0.1696,
         },
     },
-    render = { cm_auto_hdr = 2 },
+    render = { cm_auto_hdr = 0 },
     animations = { enabled = true, workspace_wraparound = true },
     dwindle = { preserve_split = true },
     master = { new_status = "master" },

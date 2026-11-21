@@ -48,3 +48,15 @@ hl.window_rule({
     match = { initial_title = "Rocket League (64-bit, DX11, Cooked)" },
     workspace = 2
 })
+
+
+hl.window_rule({
+    name = "Remove composition for Darktide",
+    match = { class = "steam_app_1361210|darktide.exe" },
+    immediate = true,
+    no_blur = true,
+    no_shadow = true,
+    fullscreen = true,
+    decorate = false,
+    workspace = 2,
+})

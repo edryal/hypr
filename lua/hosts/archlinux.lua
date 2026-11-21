@@ -14,7 +14,7 @@ hl.config({
     cursor = { default_monitor = main },
     input = {
         accel_profile = "flat",
-        sensitivity = 0,
+        sensitivity = -0.7,
     },
 })
 
