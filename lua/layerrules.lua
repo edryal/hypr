@@ -13,3 +13,9 @@ hl.layer_rule({
     blur = true,
     ignore_alpha = 0.3,
 })
+
+hl.layer_rule({
+    match = { namespace = "recopy" },
+    blur = true,
+    ignore_alpha = 0.3,
+})

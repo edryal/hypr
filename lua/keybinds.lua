@@ -162,5 +162,5 @@ hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tru
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
 -- Pass keybinds
-hl.bind("F6", hl.dsp.exec_cmd("goclip --toggle"))
-hl.bind("F7", hl.dsp.exec_cmd("socat - unix-connect:/tmp/Spoverlay.sock"))
+hl.bind("F4", hl.dsp.exec_cmd("recopy --toggle"))
+hl.bind("F6", hl.dsp.exec_cmd("spoverlay --toggle"))

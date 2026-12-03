@@ -24,44 +24,6 @@ hl.window_rule({
 }):set_enabled(false)
 
 hl.window_rule({
-    name = "overlay-rules-for-spoverlay",
-    match = {
-        class = "^(spoverlay)$",
-        title = "^(spoverlay — Spoverlay)$",
-    },
-    pin = true,
-    float = true,
-    no_focus = true,
-    no_initial_focus = true,
-    border_size = 0,
-    no_shadow = true,
-})
-
-hl.window_rule({
-    name = "spawn-spoverlay-top-right",
-    match = { title = "^(spoverlay — Spoverlay)$" },
-    move = { "monitor_w * 0.86", "64" },
-}):set_enabled(true)
-
-hl.window_rule({
-    name = "spawn-spoverlay-top-left",
-    match = { title = "^(spoverlay — Spoverlay)$" },
-    move = { 26, 64 },
-}):set_enabled(false)
-
-hl.window_rule({
-    name = "spawn-spoverlay-bottom-right",
-    match = { title = "^(spoverlay — Spoverlay)$" },
-    move = { "monitor_w * 0.86", "monitor_h * 0.88" },
-}):set_enabled(false)
-
-hl.window_rule({
-    name = "spawn-spoverlay-bottom-left",
-    match = { title = "^(spoverlay — Spoverlay)$" },
-    move = { "26", "monitor_h * 0.88" },
-}):set_enabled(false)
-
-hl.window_rule({
     name = "overlay-rules-for-discoverlay",
     match = { class = "^(Discord Overlay)$" },
     pin = true,
@@ -79,18 +41,6 @@ hl.window_rule({
     match = { class = "^(Discord Overlay)$" },
     move = { "30", "monitor_h * 0.15" },
 })
-
--- too buggy when forced to be an "overlay" just let it do whatever it wants
--- hl.window_rule({
--- 	name = "overlay-rules-for-gpu-screen-recorder-ui",
--- 	match = { class = "^(gsr-ui)$" },
--- 	persistent_size = true,
--- 	pin = true,
--- 	float = true,
--- 	border_size = 0,
--- 	move = { 0, 0 },
--- 	size = { "monitor_w", "monitor_h - 50" },
--- })
 
 hl.window_rule({
     name = "xwayland-video-bridge-fixes",

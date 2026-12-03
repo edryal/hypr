@@ -60,3 +60,14 @@ hl.window_rule({
     decorate = false,
     workspace = 2,
 })
+
+hl.window_rule({
+    name = "Tearing for osu!",
+    match = { class = "osu!" },
+    immediate = true,
+    no_blur = true,
+    no_shadow = true,
+    fullscreen = true,
+    decorate = false,
+    workspace = 2,
+})
