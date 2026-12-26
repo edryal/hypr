@@ -19,3 +19,14 @@ hl.layer_rule({
     blur = true,
     ignore_alpha = 0.3,
 })
+
+hl.layer_rule({
+    match = { namespace = "rofi" },
+    blur = true,
+    ignore_alpha = 0.3,
+})
+
+hl.layer_rule({
+    match = { namespace = "wallpaper" },
+    no_anim = true,
+})

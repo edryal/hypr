@@ -1,5 +1,5 @@
 local home = os.getenv("HOME")
-local mainMod = "ALT"
+local mainMod = "SUPER"
 
 local terminal = "kitty"
 local fileManager = "thunar"
@@ -18,6 +18,13 @@ local screenshotActiveWindow = "hyprshot -m window -m active -o " .. screenshotD
 local reload = "hyprctl reload"
 local lockscreen = "hyprlock"
 local colorPicker = "pkill -x hyprpicker || hyprpicker --autocopy"
+
+local clipboardHistory = "recopy"
+local toggleClipboardHistory = clipboardHistory .. " --toggle"
+
+local spotifyOverlay = "spoverlay"
+local toggleSpotifyOverlay = spotifyOverlay .. " --toggle"
+local moveSpotifyOverlay = spotifyOverlay .. " --move"
 
 local wallpaperSwitcher = home .. "/.config/rofi/wallpaper-switcher.sh"
 local videoDownloader = home .. "/.config/rofi/video-downloader.sh"
@@ -55,6 +62,13 @@ hl.bind(mainMod .. " + minus", zoom.zoom_out, { repeating = true })
 hl.bind(mainMod .. " + mouse_up", zoom.zoom_in)
 hl.bind(mainMod .. " + mouse_down", zoom.zoom_out)
 
+-- Over the bar: switch the style of the pill under the cursor
+hl.bind(mainMod .. " + mouse:274", require("lua.waybar").next_style)
+
+hl.bind("F4", hl.dsp.exec_cmd(toggleClipboardHistory))
+hl.bind("F6", hl.dsp.exec_cmd(toggleSpotifyOverlay))
+hl.bind("F7", hl.dsp.exec_cmd(moveSpotifyOverlay))
+
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
@@ -76,51 +90,43 @@ hl.bind(mainMod .. " + SHIFT + j", hl.dsp.window.move({ direction = "d" }))
 local resizeStep = 55
 
 -- Arrow keys
-hl.bind(
-    mainMod .. " + CONTROL + right",
+hl.bind(mainMod .. " + CONTROL + right",
     hl.dsp.window.resize({ x = resizeStep, y = 0, relative = true }),
     { repeating = true }
 )
 
-hl.bind(
-    mainMod .. " + CONTROL + left",
+hl.bind(mainMod .. " + CONTROL + left",
     hl.dsp.window.resize({ x = -resizeStep, y = 0, relative = true }),
     { repeating = true }
 )
 
-hl.bind(
-    mainMod .. " + CONTROL + up",
+hl.bind(mainMod .. " + CONTROL + up",
     hl.dsp.window.resize({ x = 0, y = -resizeStep, relative = true }),
     { repeating = true }
 )
 
-hl.bind(
-    mainMod .. " + CONTROL + down",
+hl.bind(mainMod .. " + CONTROL + down",
     hl.dsp.window.resize({ x = 0, y = resizeStep, relative = true }),
     { repeating = true }
 )
 
 -- Vim keys
-hl.bind(
-    mainMod .. " + CONTROL + l",
+hl.bind(mainMod .. " + CONTROL + l",
     hl.dsp.window.resize({ x = resizeStep, y = 0, relative = true }),
     { repeating = true }
 )
 
-hl.bind(
-    mainMod .. " + CONTROL + h",
+hl.bind(mainMod .. " + CONTROL + h",
     hl.dsp.window.resize({ x = -resizeStep, y = 0, relative = true }),
     { repeating = true }
 )
 
-hl.bind(
-    mainMod .. " + CONTROL + k",
+hl.bind(mainMod .. " + CONTROL + k",
     hl.dsp.window.resize({ x = 0, y = -resizeStep, relative = true }),
     { repeating = true }
 )
 
-hl.bind(
-    mainMod .. " + CONTROL + j",
+hl.bind(mainMod .. " + CONTROL + j",
     hl.dsp.window.resize({ x = 0, y = resizeStep, relative = true }),
     { repeating = true }
 )
@@ -130,26 +136,22 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Laptop multimedia keys for volume and LCD brightness
-hl.bind(
-    "XF86AudioRaiseVolume",
+hl.bind("XF86AudioRaiseVolume",
     hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
     { locked = true, repeating = true }
 )
 
-hl.bind(
-    "XF86AudioLowerVolume",
+hl.bind("XF86AudioLowerVolume",
     hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
     { locked = true, repeating = true }
 )
 
-hl.bind(
-    "XF86AudioMute",
+hl.bind("XF86AudioMute",
     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
     { locked = true, repeating = true }
 )
 
-hl.bind(
-    "XF86AudioMicMute",
+hl.bind("XF86AudioMicMute",
     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
     { locked = true, repeating = true }
 )
@@ -160,7 +162,3 @@ hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
-
--- Pass keybinds
-hl.bind("F4", hl.dsp.exec_cmd("recopy --toggle"))
-hl.bind("F6", hl.dsp.exec_cmd("spoverlay --toggle"))

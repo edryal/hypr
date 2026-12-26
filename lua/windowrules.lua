@@ -74,3 +74,25 @@ hl.window_rule({
     size = { 800, 100 },
     move = { 1700, 1280 },
 })
+
+hl.window_rule({
+    name = "video-downloader",
+    match = { class = "^(ytdlp-float)$" },
+    float = true,
+    center = true,
+    size = { 760, 220 },
+})
+
+hl.window_rule({
+    name = "no-variable-refresh-for-videos",
+    match = { class = "^(mpv)$" },
+    no_vrr = true,
+})
+
+hl.window_rule({
+    name = "screenshare-picker",
+    match = { class = "^(hyprland-share-picker)$" },
+    float = true,
+    center = true,
+    size = { 900, 480 },
+})

@@ -1,4 +1,4 @@
-local mainMod = "ALT"
+local mainMod = "SUPER"
 
 local main = "desc:ViewSonic Corporation VX2758A-QHD"
 local second = "desc:Samsung Electric Company S22R35x"
